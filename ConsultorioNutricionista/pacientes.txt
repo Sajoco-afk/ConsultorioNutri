@@ -1,0 +1,35 @@
+Nome: Katia
+CPF: 000.000.000-00
+Telefone: 41995659515
+Data: 20/12/2026
+Já é paciente: Sim
+Consuta realizada: Não
+-----------------------------------
+Nome: Samuel
+CPF: 111.111.111-11
+Telefone: 41985621455
+Data: 30/12/2026
+Já é paciente: Não
+Consuta realizada: Não
+-----------------------------------
+Nome: Will
+CPF: 222.222.222-22
+Telefone: 41999995555
+Data: 35/14/2026
+Já é paciente: Sim
+Consuta realizada: Não
+-----------------------------------
+Nome: Ana
+CPF: 333.333.333-33
+Telefone: 41988885555
+Data: 25/12/2026
+Já é paciente: Não
+Consuta realizada: Não
+-----------------------------------
+Nome: Gerson
+CPF: 444.444.444-44
+Telefone: 41955556666
+Data: 02/01/2028
+Já é paciente: Não
+Consuta realizada: Não
+-----------------------------------
