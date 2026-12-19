@@ -8,13 +8,11 @@ import java.util.ArrayList;
 
 public class ArquivoPaciente {
 
-    // Método para salvar os dados do paciente
+    // Salva um novo paciente
     public static void salvar(Paciente paciente) {
 
-        try (FileWriter arquivo =
-                new FileWriter("pacientes.txt", true);
-             PrintWriter gravar =
-                new PrintWriter(arquivo)) {
+        try (FileWriter arquivo = new FileWriter("pacientes.txt", true);
+             PrintWriter gravar = new PrintWriter(arquivo)) {
 
             gravar.println("Nome: " + paciente.getNome());
             gravar.println("CPF: " + paciente.getCpf());
@@ -27,17 +25,17 @@ public class ArquivoPaciente {
             gravar.println("Consulta realizada: " +
                 (paciente.isConsultado() ? "Sim" : "Não"));
 
+            gravar.println("Observações: " +
+                (paciente.getObservacoes() == null ? "" : paciente.getObservacoes()));
+
             gravar.println("-------------------------");
 
         } catch (IOException erro) {
-
-            System.out.println(
-                "Erro ao salvar paciente: " + erro.getMessage()
-            );
+            System.out.println("Erro ao salvar paciente: " + erro.getMessage());
         }
     }
 
-    // Método para carregar os pacientes salvos
+    // Carrega os pacientes salvos
     public static ArrayList<Paciente> carregar() {
 
         ArrayList<Paciente> pacientes = new ArrayList<>();
@@ -53,13 +51,18 @@ public class ArquivoPaciente {
 
                     Paciente paciente = new Paciente();
 
-                    paciente.setNome(linha.substring(6));
+                    paciente.setNome(linha.substring(6).trim());
 
                     String cpf = leitor.readLine();
                     String telefone = leitor.readLine();
                     String data = leitor.readLine();
                     String pacienteAntigo = leitor.readLine();
                     String consultaRealizada = leitor.readLine();
+
+                    if (cpf == null || telefone == null || data == null
+                            || pacienteAntigo == null || consultaRealizada == null) {
+                        break;
+                    }
 
                     paciente.setCpf(cpf.substring(5).trim());
                     paciente.setTelefone(telefone.substring(10).trim());
@@ -77,48 +80,55 @@ public class ArquivoPaciente {
                         ).trim().equalsIgnoreCase("Sim")
                     );
 
-                    // Pula a linha separadora
-                    leitor.readLine();
+                    // Compatibilidade com registros antigos
+                    String observacoes = leitor.readLine();
 
-                    // Adiciona o paciente à lista
+                    if (observacoes != null && observacoes.startsWith("Observações: ")) {
+                        paciente.setObservacoes(observacoes.substring(12).trim());
+                        leitor.readLine(); // Pula a linha separadora
+                    } else {
+                        paciente.setObservacoes("");
+                        // Se a linha já era a separadora, ela foi consumida.
+                    }
+
                     pacientes.add(paciente);
                 }
             }
 
         } catch (IOException erro) {
-
-            System.out.println(
-                "Erro ao carregar pacientes: " + erro.getMessage()
-            );
+            System.out.println("Erro ao carregar pacientes: " + erro.getMessage());
         }
 
         return pacientes;
     }
-    
+
+    // Atualiza todos os registros do arquivo
     public static void atualizarArquivo(ArrayList<Paciente> pacientes) {
-        
-        try (FileWriter arquivo =
-                new FileWriter("pacientes.txt", false);
-                PrintWriter gravar =
-                        new PrintWriter(arquivo)) {
-            
+
+        try (FileWriter arquivo = new FileWriter("pacientes.txt", false);
+             PrintWriter gravar = new PrintWriter(arquivo)) {
+
             for (Paciente paciente : pacientes) {
-                
+
                 gravar.println("Nome: " + paciente.getNome());
                 gravar.println("CPF: " + paciente.getCpf());
-                gravar.println("Telefone: "+ paciente.getTelefone());
+                gravar.println("Telefone: " + paciente.getTelefone());
                 gravar.println("Data: " + paciente.getData());
-                
+
                 gravar.println("Já é paciente: " +
-                        (paciente.isPaciente() ? "Sim" : "Não"));
-                
-                gravar.println("Consuta realizada: " +
-                        (paciente.isConsultado() ? "Sim" : "Não"));
-                
-                gravar.println("-----------------------------------");
+                    (paciente.isPaciente() ? "Sim" : "Não"));
+
+                gravar.println("Consulta realizada: " +
+                    (paciente.isConsultado() ? "Sim" : "Não"));
+
+                gravar.println("Observações: " +
+                    (paciente.getObservacoes() == null ? "" : paciente.getObservacoes()));
+
+                gravar.println("-------------------------");
             }
-        } catch (IOException erro){
-            System.out.println("Erro ao atualizar aquivos: " + erro.getMessage());
+
+        } catch (IOException erro) {
+            System.out.println("Erro ao atualizar arquivo: " + erro.getMessage());
         }
     }
 }

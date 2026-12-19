@@ -64,14 +64,17 @@ public class Agendamento extends javax.swing.JFrame {
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("Boas vindas ao sistema de agendamento!");
 
+        NovaConsulta.setFont(new java.awt.Font("Arial", 2, 12)); // NOI18N
         NovaConsulta.setText("Nova Consulta");
         NovaConsulta.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         NovaConsulta.addActionListener(this::NovaConsultaActionPerformed);
 
+        ExcluirConsulta.setFont(new java.awt.Font("Arial", 2, 12)); // NOI18N
         ExcluirConsulta.setText("Excluir Consulta");
         ExcluirConsulta.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         ExcluirConsulta.addActionListener(this::ExcluirConsultaActionPerformed);
 
+        FinalizarConsulta.setFont(new java.awt.Font("Arial", 2, 12)); // NOI18N
         FinalizarConsulta.setText("Finalizar Consulta");
         FinalizarConsulta.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         FinalizarConsulta.addActionListener(this::FinalizarConsultaActionPerformed);
@@ -144,14 +147,14 @@ public class Agendamento extends javax.swing.JFrame {
     }//GEN-LAST:event_NovaConsultaActionPerformed
 
     private void FinalizarConsultaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_FinalizarConsultaActionPerformed
-        Consulta consulta = new Consulta();
-        consulta.setVisible(true);
+
+    Consulta consulta = new Consulta(this);
+    consulta.setVisible(true);
+
     }//GEN-LAST:event_FinalizarConsultaActionPerformed
 
     private void ExcluirConsultaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ExcluirConsultaActionPerformed
 
-
-    
     int linhaSelecionada = Table.getSelectedRow();
 
     if (linhaSelecionada == -1) {

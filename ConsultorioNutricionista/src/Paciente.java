@@ -7,6 +7,7 @@ public class Paciente {
     private String data;
     private boolean paciente;
     private boolean consultado;
+    private String observacoes;
 
     public boolean isPaciente() {
         return paciente;
@@ -55,7 +56,13 @@ public class Paciente {
     public void setData(String data) {
         this.data = data;
     }
-
-
     
+    public String getObservacoes() {
+    return observacoes;
+}
+
+    public void setObservacoes(String observacoes) {
+    this.observacoes = observacoes;
+}
+   
 }
